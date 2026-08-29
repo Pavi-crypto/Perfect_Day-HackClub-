@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfect Day — Digital Journal Generator</title>
+  <meta name="description" content="Create a beautiful digital journal page for your perfect day. Choose your photos, pick your mood, and download a stunning journal layout." />
+
+  <!-- Google Fonts: Playfair Display (elegant), Caveat (handwritten), Inter (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LANDING PAGE ===================== -->
+  <section id="landing">
+
+    <!-- Floating decorative elements -->
+    <div class="deco deco-1">✦</div>
+    <div class="deco deco-2">♡</div>
+    <div class="deco deco-3">✿</div>
+    <div class="deco deco-4">✧</div>
+    <div class="deco deco-5">♡</div>
+    <div class="deco deco-6">✦</div>
+    <div class="deco deco-7">❋</div>
+    <div class="deco deco-8">✿</div>
+    <div class="deco deco-9">·˚</div>
+    <div class="deco deco-10">✧</div>
+
+    <!-- Soft background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="landing-content">
+      <div class="landing-tag">✦ a digital journal ✦</div>
+      <h1 class="main-title">PERFECT DAY</h1>
+      <p class="subtitle">A little page for the moments that made your day.</p>
+      <button class="start-btn" id="start-btn">Begin Your Day ↓</button>
+    </div>
+
+    <p class="landing-quote">
+      "Your day doesn't have to be perfect.<br/>
+      You just need a few moments worth keeping."
+    </p>
+  </section>
+
+  <!-- ===================== SELECTION SECTION ===================== -->
+  <section id="selection" class="hidden">
+
+    <!-- STEP 1: Photo Count -->
+    <div id="step1" class="step">
+      <div class="step-header">
+        <span class="step-number">01</span>
+        <h2>How many moments do you want to remember?</h2>
+      </div>
+
+      <div class="photo-options" id="photo-options">
+        <button class="option-card photo-option" id="photo-opt-1" data-count="1">
+          <div class="option-icon">🖼️</div>
+          <div class="option-label">1 Photo</div>
+          <div class="option-desc">One perfect moment</div>
+        </button>
+        <button class="option-card photo-option" id="photo-opt-2" data-count="2">
+          <div class="option-icon">🖼️🖼️</div>
+          <div class="option-label">2 Photos</div>
+          <div class="option-desc">A little collection</div>
+        </button>
+        <button class="option-card photo-option" id="photo-opt-3" data-count="3">
+          <div class="option-icon">🗂️</div>
+          <div class="option-label">3 Photos</div>
+          <div class="option-desc">A trio of memories</div>
+        </button>
+        <button class="option-card photo-option" id="photo-opt-4" data-count="4">
+          <div class="option-icon">📚</div>
+          <div class="option-label">4 Photos</div>
+          <div class="option-desc">A full little gallery</div>
+        </button>
+        <button class="option-card photo-option" id="photo-opt-5" data-count="5">
+          <div class="option-icon">🎞️</div>
+          <div class="option-label">5 Photos</div>
+          <div class="option-desc">The whole story</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Mood -->
+    <div id="step2" class="step hidden">
+      <div class="step-header">
+        <span class="step-number">02</span>
+        <h2>What did today feel like?</h2>
+      </div>
+
+      <div class="mood-options" id="mood-options">
+        <button class="mood-card mood-cozy" id="mood-btn-cozy" data-mood="cozy">
+          <div class="mood-emoji">🍂</div>
+          <div class="mood-name">Cozy</div>
+          <div class="mood-desc">Soft, calm, warm, peaceful</div>
+          <div class="mood-tags">
+            <span>slow mornings</span>
+            <span>warm blankets</span>
+            <span>quiet moments</span>
+          </div>
+        </button>
+        <button class="mood-card mood-joyful" id="mood-btn-joyful" data-mood="joyful">
+          <div class="mood-emoji">☀️</div>
+          <div class="mood-name">Joyful</div>
+          <div class="mood-desc">Happy, bright, playful, energetic</div>
+          <div class="mood-tags">
+            <span>good laughs</span>
+            <span>bright skies</span>
+            <span>fun times</span>
+          </div>
+        </button>
+        <button class="mood-card mood-productive" id="mood-btn-productive" data-mood="productive">
+          <div class="mood-emoji">🌿</div>
+          <div class="mood-name">Productive</div>
+          <div class="mood-desc">Fresh, focused, organized, accomplished</div>
+          <div class="mood-tags">
+            <span>goals met</span>
+            <span>clear mind</span>
+            <span>progress made</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== JOURNAL SECTION ===================== -->
+  <section id="journal-section" class="hidden">
+
+    <!-- Controls bar (not captured in download) -->
+    <div class="journal-controls" id="journal-controls">
+      <button class="back-btn" id="back-btn">← Back</button>
+      <div class="journal-info" id="journal-info"></div>
+    </div>
+
+    <!-- The journal page — this is what gets captured and downloaded -->
+    <div id="journal-page">
+      <!-- Dynamically generated by script.js -->
+    </div>
+
+    <!-- Download button (not captured) -->
+    <div class="download-area" id="download-area">
+      <button class="download-btn" id="download-btn">↓ Download My Journal</button>
+      <p class="download-note">Saves as a beautiful image ✨</p>
+    </div>
+
+  </section>
+
+  <!-- html2canvas — lightweight library for capturing journal as image -->
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
